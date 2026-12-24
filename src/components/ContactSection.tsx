@@ -65,12 +65,14 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="bg-secondary text-secondary-foreground py-20 px-6">
-      <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-16 lg:gap-24">
-        {/* Socials */}
-        <div className="flex flex-col items-center gap-8">
-          <h2 className="text-3xl font-bold text-primary">Socials</h2>
-          <div className="flex flex-col gap-6 items-center">
+    <section id="contact" className="scroll-mt-20 bg-secondary px-6 py-24 text-secondary-foreground sm:px-10 lg:py-28">
+      <div className="mx-auto flex max-w-7xl flex-col gap-14 lg:flex-row lg:gap-24">
+        <div className="flex flex-col items-center gap-7 lg:items-start">
+          <div className="text-center lg:text-left">
+            <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-primary">Find me online</p>
+            <h2 className="text-3xl font-bold text-secondary-foreground">Let’s connect.</h2>
+          </div>
+          <div className="flex flex-col items-center gap-7">
             <a
               href="https://github.com/devdimitrijes"
               target="_blank"
@@ -103,13 +105,10 @@ const ContactSection = () => {
           </div>
         </div>
 
-        {/* Contact form */}
-        <div className="flex-1 flex flex-col items-center gap-8">
+        <div className="flex flex-1 flex-col items-center gap-8 rounded-3xl border border-secondary-foreground/10 bg-secondary-foreground/[0.04] p-6 sm:p-9">
           <div className="text-center">
-            <h2 className="text-3xl font-bold text-primary mb-2">
-              You need a developer?
-            </h2>
-            <h3 className="text-2xl font-semibold text-primary">Contact me!</h3>
+            <p className="mb-2 font-mono text-xs uppercase tracking-[0.18em] text-primary">Have a project in mind?</p>
+            <h2 className="text-3xl font-bold text-secondary-foreground">Let’s talk.</h2>
           </div>
 
           {submitted ? (
@@ -134,7 +133,7 @@ const ContactSection = () => {
                   type="text"
                   value={formData.name}
                   onChange={(e) => handleChange("name", e.target.value)}
-                  className={`w-full h-12 rounded-md bg-background text-foreground px-3 text-base border-2 ${
+                  className={`h-12 w-full rounded-xl border-2 bg-background px-3 text-base text-foreground transition-colors focus-visible:ring-2 focus-visible:ring-primary ${
                     errors.name ? "border-destructive" : "border-transparent"
                   } focus:outline-none focus:border-primary transition-colors`}
                 />
@@ -150,7 +149,7 @@ const ContactSection = () => {
                   type="text"
                   value={formData.lastName}
                   onChange={(e) => handleChange("lastName", e.target.value)}
-                  className={`w-full h-12 rounded-md bg-background text-foreground px-3 text-base border-2 ${
+                  className={`h-12 w-full rounded-xl border-2 bg-background px-3 text-base text-foreground transition-colors focus-visible:ring-2 focus-visible:ring-primary ${
                     errors.lastName ? "border-destructive" : "border-transparent"
                   } focus:outline-none focus:border-primary transition-colors`}
                 />
@@ -166,7 +165,7 @@ const ContactSection = () => {
                   type="email"
                   value={formData.email}
                   onChange={(e) => handleChange("email", e.target.value)}
-                  className={`w-full h-12 rounded-md bg-background text-foreground px-3 text-base border-2 ${
+                  className={`h-12 w-full rounded-xl border-2 bg-background px-3 text-base text-foreground transition-colors focus-visible:ring-2 focus-visible:ring-primary ${
                     errors.email ? "border-destructive" : "border-transparent"
                   } focus:outline-none focus:border-primary transition-colors`}
                 />
@@ -182,7 +181,7 @@ const ContactSection = () => {
                   value={formData.message}
                   onChange={(e) => handleChange("message", e.target.value)}
                   rows={4}
-                  className={`w-full rounded-md bg-background text-foreground px-3 py-2 text-base border-2 ${
+                  className={`w-full rounded-xl border-2 bg-background px-3 py-2 text-base text-foreground transition-colors focus-visible:ring-2 focus-visible:ring-primary ${
                     errors.message ? "border-destructive" : "border-transparent"
                   } focus:outline-none focus:border-primary transition-colors resize-none`}
                 />

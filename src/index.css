@@ -4,115 +4,122 @@
 
 @layer base {
   :root {
-    --background: 0 0% 97.6%;
-    --foreground: 0 0% 11.8%;
-
+    --background: 36 25% 97%;
+    --foreground: 240 10% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 11.8%;
-
+    --card-foreground: 240 10% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 11.8%;
-
-    --primary: 263 58% 53%;
-    --primary-foreground: 0 0% 97.6%;
-
+    --popover-foreground: 240 10% 12%;
+    --primary: 263 56% 48%;
+    --primary-foreground: 0 0% 100%;
     --primary-light: 268 80% 82%;
-    --primary-dark: 263 58% 45%;
-
-    --secondary: 0 0% 11.8%;
-    --secondary-foreground: 0 0% 97.6%;
-
-    --muted: 260 20% 94%;
-    --muted-foreground: 0 0% 40%;
-
-    --accent: 268 80% 82%;
-    --accent-foreground: 0 0% 11.8%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 97.6%;
-
-    --border: 260 20% 88%;
-    --input: 260 20% 88%;
-    --ring: 263 58% 53%;
-
-    --radius: 0.5rem;
-
+    --primary-dark: 263 60% 38%;
+    --secondary: 240 10% 12%;
+    --secondary-foreground: 0 0% 97%;
+    --muted: 264 20% 94%;
+    --muted-foreground: 240 6% 42%;
+    --accent: 263 70% 91%;
+    --accent-foreground: 263 56% 30%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 250 14% 87%;
+    --input: 250 14% 87%;
+    --ring: 263 56% 48%;
+    --radius: 1rem;
     --font-heading: 'Space Grotesk', sans-serif;
     --font-body: 'Space Grotesk', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
   }
 
   .dark {
-    --background: 0 0% 11.8%;
-    --foreground: 0 0% 97.6%;
-
-    --card: 0 0% 15%;
-    --card-foreground: 0 0% 97.6%;
-
-    --popover: 0 0% 15%;
-    --popover-foreground: 0 0% 97.6%;
-
-    --primary: 263 58% 53%;
-    --primary-foreground: 0 0% 97.6%;
-
+    --background: 240 10% 9%;
+    --foreground: 36 20% 95%;
+    --card: 240 9% 13%;
+    --card-foreground: 36 20% 95%;
+    --popover: 240 9% 13%;
+    --popover-foreground: 36 20% 95%;
+    --primary: 268 75% 75%;
+    --primary-foreground: 240 10% 9%;
     --primary-light: 268 80% 82%;
-    --primary-dark: 263 58% 45%;
-
-    --secondary: 0 0% 97.6%;
-    --secondary-foreground: 0 0% 11.8%;
-
-    --muted: 260 10% 20%;
-    --muted-foreground: 0 0% 85%;
-
-    --accent: 268 80% 82%;
-    --accent-foreground: 0 0% 11.8%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 97.6%;
-
-    --border: 260 10% 25%;
-    --input: 260 10% 25%;
-    --ring: 268 80% 82%;
+    --primary-dark: 268 75% 82%;
+    --secondary: 240 9% 14%;
+    --secondary-foreground: 36 20% 95%;
+    --muted: 240 8% 17%;
+    --muted-foreground: 240 8% 70%;
+    --accent: 263 28% 23%;
+    --accent-foreground: 268 75% 84%;
+    --destructive: 0 62% 42%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 8% 23%;
+    --input: 240 8% 23%;
+    --ring: 268 75% 75%;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
     font-family: var(--font-body);
+    font-feature-settings: "ss01" on;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
+    letter-spacing: -0.035em;
   }
 
   code, pre {
     font-family: var(--font-mono);
   }
+
+  a, button, input, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    color: hsl(var(--primary-foreground));
+    background: hsl(var(--primary));
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
 }
+
 ::-webkit-scrollbar-track {
   background: hsl(var(--background));
 }
+
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--primary));
-  border-radius: 4px;
+  background: hsl(var(--primary) / 0.55);
+  border: 3px solid hsl(var(--background));
+  border-radius: 999px;
 }
 
-/* Form error styling */
 .form-error {
-  @apply text-destructive text-sm mt-1;
+  @apply mt-1 text-sm text-destructive;
   font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
